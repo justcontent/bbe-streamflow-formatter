@@ -1,0 +1,16 @@
+services:
+  streamflow:
+    image: ghcr.io/justcontent/bbe-streamflow-formatter:latest
+    restart: unless-stopped
+
+    ports:
+      - "6969:80"
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
